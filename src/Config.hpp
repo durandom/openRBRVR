@@ -117,6 +117,7 @@ struct Config {
     bool quad_view_rendering = false;
     bool wanted_quad_view_rendering = false;
     D3DMULTISAMPLE_TYPE peripheral_msaa = D3DMULTISAMPLE_NONE;
+    float peripheral_supersampling = 1.0f;
     bool openxr_motion_compensation = false; // OpenXR-MotionCompensation support https://github.com/BuzzteeBear/OpenXR-MotionCompensation
     bool openxr_hand_tracking = false;
     bool openxr_menu_composition_layer = true;
@@ -169,6 +170,7 @@ struct Config {
         quad_view_rendering = rhs.quad_view_rendering;
         wanted_quad_view_rendering = rhs.wanted_quad_view_rendering;
         peripheral_msaa = rhs.peripheral_msaa;
+        peripheral_supersampling = rhs.peripheral_supersampling;
         openxr_motion_compensation = rhs.openxr_motion_compensation;
         openxr_hand_tracking = rhs.openxr_hand_tracking;
         openxr_menu_composition_layer = rhs.openxr_menu_composition_layer;
@@ -217,6 +219,7 @@ struct Config {
             && quad_view_rendering == rhs.quad_view_rendering
             && wanted_quad_view_rendering == rhs.wanted_quad_view_rendering
             && peripheral_msaa == rhs.peripheral_msaa
+            && peripheral_supersampling == rhs.peripheral_supersampling
             && openxr_motion_compensation == rhs.openxr_motion_compensation
             && openxr_hand_tracking == rhs.openxr_hand_tracking
             && openxr_menu_composition_layer == rhs.openxr_menu_composition_layer
@@ -313,6 +316,7 @@ struct Config {
         openxr.insert("worldScale", world_scale);
         openxr.insert("quadViewRendering", wanted_quad_view_rendering);
         openxr.insert("peripheralAntiAliasing", peripheral_msaa);
+        openxr.insert("peripheralSuperSampling", round(peripheral_supersampling));
         openxr.insert("motionCompensation", openxr_motion_compensation);
         openxr.insert("handTracking", openxr_hand_tracking);
         openxr.insert("menuCompositionLayer", openxr_menu_composition_layer);
@@ -404,6 +408,7 @@ struct Config {
             cfg.world_scale = std::clamp(oxrnode["worldScale"].value_or(1000), 500, 1500);
             cfg.quad_view_rendering = cfg.wanted_quad_view_rendering = oxrnode["quadViewRendering"].value_or(false);
             cfg.peripheral_msaa = static_cast<D3DMULTISAMPLE_TYPE>(oxrnode["peripheralAntiAliasing"].value_or(0));
+            cfg.peripheral_supersampling = std::clamp(oxrnode["peripheralSuperSampling"].value_or(1.0f), 0.25f, 2.0f);
             cfg.openxr_motion_compensation = oxrnode["motionCompensation"].value_or(false);
             cfg.openxr_hand_tracking = oxrnode["handTracking"].value_or(false);
             cfg.openxr_menu_composition_layer = oxrnode["menuCompositionLayer"].value_or(true);

@@ -621,9 +621,12 @@ void OpenXR::init(IDirect3DDevice9* dev, IDirect3DExtensions9** vrdev, uint32_t 
     g::d3d_vr->ImportFence(cross_api_fence.shared_handle, cross_api_fence.value);
 
     const auto context_resolution = [&](const RenderContextConfig& gfx, size_t view) {
+        // With quad views, views 0 and 1 are the peripheral views. They can be rendered at a lower
+        // resolution than the focus views (peripheralSuperSampling).
+        const float ss = gfx.supersampling * (view_count == 4 && view < 2 ? g::cfg.peripheral_supersampling : 1.0f);
         return std::make_tuple(
-            static_cast<uint32_t>(view_config_views[view].recommendedImageRectWidth * gfx.supersampling),
-            static_cast<uint32_t>(view_config_views[view].recommendedImageRectHeight * gfx.supersampling));
+            static_cast<uint32_t>(view_config_views[view].recommendedImageRectWidth * ss),
+            static_cast<uint32_t>(view_config_views[view].recommendedImageRectHeight * ss));
     };
 
     // Allocate a single set of swapchains that is large enough for every render context

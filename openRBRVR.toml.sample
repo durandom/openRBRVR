@@ -36,6 +36,8 @@ motionCompensation = false
 peripheralAntiAliasing = 0
 predictionDampening = 0
 quadViewRendering = false
+# Resolution factor of the peripheral views with quad views, on top of superSampling
+peripheralSuperSampling = 1.0
 worldScale = 1000
 
 # The following is a sample configuration for per-stage settings

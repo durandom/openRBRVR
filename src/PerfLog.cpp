@@ -1073,6 +1073,7 @@ namespace perflog {
         f.emplace_back("supersampling", std::format("{:.2f}", run.supersampling));
         f.emplace_back("msaa", std::to_string(run.msaa));
         f.emplace_back("peripheral_msaa", std::to_string(run.peripheral_msaa));
+        f.emplace_back("peripheral_supersampling", run.quad_view ? std::format("{:.2f}", g::cfg.peripheral_supersampling) : "");
         f.emplace_back("quad_view", run.quad_view ? "1" : "0");
         f.emplace_back("qvf_user_settings", run.quad_view ? qvf_user_settings() : "");
         f.emplace_back("multiview", run.multiview ? "1" : "0");
